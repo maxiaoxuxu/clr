@@ -1,23 +1,5 @@
 
-ROCm/clr 仓库对标的是libcuda.so吗
-
-是的，在功能定位和软件栈层级上，ROCm/clr（具体编译生成的 libamdhip64.so）完全对标 NVIDIA 的 libcuda.so（以及上层的 libcudart.so）。
-不过，由于 AMD 和 NVIDIA 的软件栈分层设计略有不同，两者在具体实现和职责边界上存在一些关键差异：
-
-1. 软件栈层级对比
-<img width="314" height="169" alt="image" src="https://github.com/user-attachments/assets/61979936-e821-43c5-8134-e91eaead98b8" />
-
-
-软件层级	NVIDIA 栈（闭源）	AMD ROCm 栈（开源）	核心职责
-高级运行时 API
-	libcudart.so	libamdhip64.so (ROCm/clr)	提供易用的流、内存管理、核函数启动等 API
-底层驱动 API
-	libcuda.so	libamdhip64.so (ROCm/clr)	直接面向硬件的设备上下文、虚拟内存管理 (cuMem* / hipMem*)
-硬件抽象 / 用户态运行时
-	集成在 libcuda.so 内部	libhsa-runtime64.so (ROCr-Runtime)	负责与内核驱动通过 ioctl 通信、管理队列和显存映射
-Linux 内核驱动
-	nvidia.ko / nvidia-uvm.ko	amdgpu.ko (上游 Linux 内核)	实际操作 GPU 寄存器、分配物理显存、处理中断
-
+![Uploading image.png…]()
 
 
 
