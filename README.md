@@ -1,10 +1,11 @@
 
-![Uploading image.png…]()
-
 
 
 
 统一 API 层（无 Driver / Runtime 区分）. NVIDIA 将 API 拆分为偏底层的 Driver API（cu* 前缀，位于 libcuda.so）和偏上层的 Runtime API（cuda* 前缀，位于 libcudart.so）。而 AMD 的 HIP 将这两者合并到了同一个库 libamdhip64.so 中（由 ROCm/clr 仓库编译生成），同时提供了与 cuda* 和 cu* 对标的 hip* 接口（例如 hipMemCreate 对应 cuMemCreate）。
+
+<img width="1020" height="671" alt="image" src="https://github.com/user-attachments/assets/eac6d3be-f99e-4abd-aacc-574956fa52c6" />
+
 
 # AMD CLR - Compute Language Runtimes
 
